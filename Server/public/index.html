@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Search Engine</title>
+</head>
+<body>
+    <h1>Mini Search Engine</h1>
+    <form id="searchForm">
+        <input type="text" id="query" placeholder="Введите запрос">
+        <button type="submit">Поиск</button>
+    </form>
+    <ul id="results"></ul>
+
+    <script>
+        const form = document.getElementById('searchForm');
+        const resultsEl = document.getElementById('results');
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const query = document.getElementById('query').value;
+            const res = await fetch('/search', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ query })
+            });
+            const data = await res.json();
+            resultsEl.innerHTML = '';
+            data.results.forEach(r => {
+                const li = document.createElement('li');
+                li.innerHTML = `<a href="${r.url}" target="_blank">${r.title || r.url}</a>`;
+                resultsEl.appendChild(li);
+            });
+        };
+    </script>
+</body>
+</html>
